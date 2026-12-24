@@ -124,6 +124,17 @@ desktop, it is not 24/7; the free near-24/7 alternative would be GitHub Actions 
   live tick. Unchanged output stays a silent no-op by design.
 - Design note: the existing T-01 card in `#common-area` is conditional on approval, so an
   APPROVED must not re-post it; record `card_conditional_on_approval: true` in state.
+- 17:12 poller bumped to `pol=2`; output is stable across runs
+  (`STATUS=REJECTED thread=1585575983770247243 window=OPEN pol=2`).
+- 17:13 commit `9ed69e5` pushed to `origin/audit/status-sync` (7 master docs + the planner
+  plan doc; 204+/47-); working tree clean, hygiene blocker cleared.
+- 17:13 message `1585586290730995833` posted in thread `1585575983770247243`, author
+  `1581927471560007702`, mentioning `1581945369766400123` to wake the Antigravity sidecar
+  (`AntigravityDiscordSidecar`, PID 14344, 24/7).
+- Topology update: the sidecar is now the 24/7 **audit** wake (READY-FOR-AUDIT posts or
+  `@Antigravity Agent` mentions). Cron `d6a409b9f999` is therefore only the **handoff**
+  watcher (APPROVED → T-01 card in `#common-area`), and no longer needs to catch audit
+  wakes. It still needs the Hermes host to be up for that second leg.
 
 ## Open question
 
