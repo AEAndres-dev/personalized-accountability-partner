@@ -4,7 +4,7 @@ type: master-file
 tags: [master-file, trd, architecture, aidlc, personalized-accountability-partner]
 version: "1.5"
 date: 2026-12-23
-status: Locked (v1.5 — requirement trace aligned to enforced ESLint no-restricted-syntax)
+status: ready-for-audit — C-01 doc half / C-03 closed; specialist sign-off conditional; AGY lock required
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "docs/master-files/02-trd.md"
@@ -82,7 +82,7 @@ All versions verified by `@ground-truth-mcp-research-specialist` (see `research-
 | **Testing** | Vitest 3.2.7 (final V3 patch; no further 3.x) + @testing-library/react 16.3.3 + @testing-library/jest-dom 6.9.1 + jsdom 25.0.1 | Fast unit/integration; timer/storage edge cases; coverage gates | Vitest/Testing Library docs |
 | **A11y test** | axe-core 4.14.1 (dev/test-only, not runtime) | Automated WCAG scan in CI | axe-core docs |
 | **Audit** | Lighthouse 13.9.1 (dev/CI; Chrome via setup step) + static PWA assertion script | Core categories (performance/accessibility/best-practices/SEO) for scores; static checks for manifest fields, 192/512 dimensions, and offline.html precache | Lighthouse docs; assertion script |
-| **Lint/Format** | ESLint 9.39.5 + typescript-eslint 8.77.0 + Prettier 3.10.3 | Flat-config, type-aware linting; consistent formatting | ESLint/Prettier docs |
+| **Lint/Format** | ESLint 9.39.5 + @eslint/js 9.39.5 + globals 14.0.0 + typescript-eslint 8.77.0 + Prettier 3.10.3 | Flat-config, type-aware linting; consistent formatting | ESLint/Prettier docs |
 | **Hosting / CI** | Vercel or Cloudflare Pages (static) + GitHub Actions on Node 22 and 24 | $0 tier; HTTPS; SW header control; reproducible CI (not Node 26) | Vercel/CF Pages docs, actions/setup-node |
 
 ### package.json Dependencies (Locked)
@@ -115,8 +115,10 @@ All versions verified by `@ground-truth-mcp-research-specialist` (see `research-
         "@types/react-dom": "19.3.0",
         "jsdom": "25.0.1",
         "eslint": "9.39.5",
-    "typescript-eslint": "8.77.0",
-    "prettier": "3.10.3",
+        "@eslint/js": "9.39.5",
+        "globals": "14.0.0",
+        "typescript-eslint": "8.77.0",
+        "prettier": "3.10.3",
     "axe-core": "4.14.1",
     "lighthouse": "13.9.1"
   }
@@ -182,7 +184,7 @@ export interface AppSettings {
   
   // AI Companion
   aiEndpoint: string;                  // e.g., "http://localhost:11434/v1" or ""
-  aiApiKey?: string;                   // optional, for Unsloth Studio
+  aiApiKey?: string;                   // optional, for Unsloth Studio; never in automatic backups; US-09 export redacts by default, explicit opt-in only
   aiModel?: string;                    // optional, e.g., "gpt-oss:20b"
   aiEnabled: boolean;                  // default: true
   aiCheckinIntervalMinutes: number;    // default: 60 (0 = disabled)
@@ -290,8 +292,9 @@ export interface AlarmSchedule {
   enabled: boolean;
   time: string;                        // "HH:mm" 24h in user's timezone
   nextFireTimestamp?: number;          // epoch ms (calculated); null when idle/disarmed
-  soundEnabled: boolean;
-  volume: number;
+    lastFiredAt?: number;                 // epoch ms of last fired episode; duplicate guard
+    soundEnabled: boolean;
+    volume: number;
   snoozeUntil?: number;                // epoch ms; set on "Snooze 5m"; cleared on dismiss/new fire
 }
 
@@ -301,6 +304,7 @@ export interface AlarmSchedule {
 export type PomodoroPhase = 'focus' | 'shortBreak' | 'longBreak' | 'idle';
 
 export interface PomodoroState {
+  id: 'current';                       // IndexedDB keyPath 'id'; single running-timer record
   phase: PomodoroPhase;
   remainingMs: number;                 // milliseconds left in current phase (derived from endsAt while running)
   totalMs: number;                     // total duration of current phase
@@ -335,6 +339,7 @@ Therefore F-02 is a **best-effort reminder while the app is running**, not a saf
 - **On load**: Validate every store (including `pomodoro`) with Zod 4.6.7; on parse failure → non-blocking toast, reset that store to `createDefaultSettings()`/empty, and back up the raw JSON to `localStorage['pap:corrupt-backup:<store>:<timestamp>']`.
 - **Schema version**: `settings.version` increments on breaking changes; v1→v2 migrates alarm fields into `alarms` (§4.3). Migration functions live in `src/storage/migrations.ts`.
 - **Quota handling**: Wrap all `idb` writes in `try/catch` for `QuotaExceededError` → fallback to localStorage for critical settings only; surface a non-blocking banner for data-loss risk.
+- **AI key egress**: `aiApiKey` is never written to automatic backups or corrupt-reset backups; JSON export redacts it by default and includes it only with an explicit opt-in (US-09). Import re-prompts for a redacted key rather than silently restoring it.
 
 ---
 
@@ -344,7 +349,7 @@ Therefore F-02 is a **best-effort reminder while the app is running**, not a saf
 |---|---|---|---|---|
 | **Weather (Geocoding)** | `GET https://geocoding-api.open-meteo.com/v1/search?name={query}&count=10&language=en&format=json` | None (no API key) | Cache 1 hour in `weatherCache` (city key); Workbox `StaleWhileRevalidate` | Show last cached city list; manual entry fallback |
 | **Weather (Forecast)** | `GET https://api.open-meteo.com/v1/forecast?latitude={lat}&longitude={lon}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto&forecast_days=1` (`current_weather=true` is legacy — do not use) | None (no API key) | Cache 10 min in `weatherCache`; Workbox `StaleWhileRevalidate` (max 50 entries) | Stale cached data + "Stale" badge + "Refresh" button. **CC BY 4.0**: render a "Weather data by Open-Meteo.com" attribution link next to the widget |
-| **AI Companion** | `IAIAdapter.generateNote(context: AIContext): Promise<AIAdapterResponse>` | Local endpoint: `Bearer <key>` (optional, localhost only); **Zero client-exposed keys**. Empty `aiEndpoint` → offline adapter with **zero fetch**; the key is never sent to a non-localhost endpoint and never logged | Debounced (min 60 min between scheduled); cache last 20 notes in `aiHistory` | **Curated offline array** (20 deterministic positive notes, rotated daily by date hash); render as React text (no `dangerouslySetInnerHTML`) |
+| **AI Companion** | `IAIAdapter.generateNote(request: AIAdapterRequest): Promise<AIAdapterResponse>` | Local endpoint: `Bearer <key>` (optional, localhost only); **Zero client-exposed keys**. Empty `aiEndpoint` → offline adapter with **zero fetch**; the key is never sent to a non-localhost endpoint and never logged | Debounced (min 60 min between scheduled); cache last 50 notes in `aiHistory` | **Curated offline array** (20 deterministic positive notes, rotated daily by date hash); render as React text (no `dangerouslySetInnerHTML`) |
 
 ### AI Adapter Interface (Strategy Pattern)
 
@@ -518,7 +523,7 @@ sequenceDiagram
 
 ---
 
-## 8. Correction Log (v1.2 → v1.4)
+## 8. Correction Log (v1.2 → v1.5)
 
 - **Versions:** v1.1 read as minimums (Vitest 2, TS 5.7, Vite 6, React 19). Resolved from `package-lock.json`: Vitest 3.2.7 (final V3 patch), @vitest/coverage-v8 3.2.7, TS 5.9.3, Vite 6.4.6, React 19.3.1, React Router 7.18.8, Zustand 5.1.1, idb 8.0.4, date-fns 4.4.0, vite-plugin-pwa 0.21.2, Workbox 7.4.1, jsdom 25.0.1, RTL 16.3.3, jest-dom 6.9.1, ESLint 9.39.5, typescript-eslint 8.77.0, Prettier 3.10.3, axe-core 4.14.1, Lighthouse 13.9.1. CI pins Node 22/24, not local Node 26.
 - **Timer guarantee:** v1.1's "AudioContext clock survives tab throttling" was false. Throttling affects page timers; audio *playing* is the exemption. Firing uses wall-clock deadlines; the audio clock schedules foreground playback only. Background is best-effort (≈1 s, then ~1/min under intensive throttling; up to ~60 s late, no OS guarantee); a static PWA cannot wake a closed tab; Notification Triggers never shipped. F-02 is a reminder, not safety-critical.
@@ -530,6 +535,7 @@ sequenceDiagram
 - **Post-lock v1.3:** §4.1 row 136 no longer claims settings holds alarm schedules; §4.3 records the one-shot wake-up exception with the deadline as source of elapsed time; `package.json`/`package-lock.json` carry zod/axe-core/lighthouse (axe/lighthouse dev-only) and all direct deps exact, including `@types/react` 19.3.4 and `@types/react-dom` 19.3.0.
 - **v1.4:** Replaced every Lighthouse “PWA ≥90” reference with core categories (performance/accessibility/best-practices/SEO) plus a static PWA assertion (manifest fields, 192/512 dimensions, offline.html precache); widened the pin gate to every 02 pin, not just vitest/coverage; reconciled §2 to one AudioContext, one oscillator per firing, kept running while an alarm may fire.
 - **v1.5:** Replaced the stale `react/no-danger` requirement trace with the enforced mechanism — ESLint `no-restricted-syntax` banning `dangerouslySetInnerHTML` (no React plugin). Behavior unchanged; CI added `@eslint/js`/`globals` and the `.aidlc`/`test-results`/`playwright-report` ignores.
+- **Post-audit v1.5 patch:** closed C-01 doc half (`@eslint/js` 9.39.5 and `globals` 14.0.0 added to §3 and the locked package block) and C-03 (`AlarmSchedule.lastFiredAt`, `PomodoroState.id`, `aiHistory` cap 50, `generateNote(request: AIAdapterRequest)`, `aiApiKey` redaction/egress policy). Status moved to `ready-for-audit`; AGY lock still required.
 - **CI/deploy secrets:** the six-step gate must be secret-free; preview deploy moves to a separate conditional workflow or platform Git integration. CI runs `npm ci` plus an `npm ls` gate covering every 02 pin (zod 4.6.7, axe-core 4.14.1, lighthouse 13.9.1, and the §3 table), failing on drift.
 - **Research brief:** `research-brief.md` §3 (audio-clock/throttling rows) and §5 (localStorage settings-only) are superseded by this TRD where they conflict; 02 is authoritative. The research specialist's version confirmation (Vitest 3.2.7 final V3 patch) stands.
 

@@ -4,7 +4,7 @@ type: master-file
 tags: [master-file, app-flow, ears, aidlc, personalized-accountability-partner]
 version: "1.4"
 date: 2026-12-23
-status: Locked
+status: ready-for-audit — spec-complete; AGY lock required
 owner_planner: "@product-discovery-ideation"
 auditor: antigravity
 target_repo_path: "docs/master-files/03-app-flow.md"

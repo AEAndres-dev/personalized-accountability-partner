@@ -4,7 +4,7 @@ type: agents-md
 tags: [agents-md, guardrails, aidlc, personalized-accountability-partner]
 version: "1.5"
 date: 2026-12-23
-status: Locked (v1.5 — requirement trace aligned to enforced ESLint no-restricted-syntax)
+status: ready-for-audit — C-03 closed in 02; specialist sign-off conditional; AGY lock required
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "AGENTS.md"
