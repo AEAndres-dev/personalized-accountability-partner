@@ -2,9 +2,9 @@
 title: Technical Requirement Document (TRD): Personalized Accountability Partner
 type: master-file
 tags: [master-file, trd, architecture, aidlc, personalized-accountability-partner]
-version: "1.5"
-date: 2026-12-23
-status: ready-for-audit — C-01 doc half / C-03 closed; specialist sign-off conditional; AGY lock required
+version: "1.6"
+date: 2026-12-24
+status: ready-for-audit v1.6 — L-01 closed (CSP adds `http://127.0.0.1:*`); §6.2 audio-clock vs wall-clock deadline disambiguated; C-01 doc half / C-03 closed; specialist sign-off recorded 2026-12-23 (conditional research scope); AGY lock pending
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "docs/master-files/02-trd.md"
@@ -429,7 +429,7 @@ sequenceDiagram
     participant NOTIF as Notification API
     participant ST as IndexedDB
     
-    SCHED->>AUDIO: Schedule oscillator.start(when) using audio clock
+    SCHED->>AUDIO: Schedule oscillator.start(when) on audio clock — audio clock only prevents drift; the wall-clock deadline decides firing
     Note right of AUDIO: Deadline fires on wall clock; oscillator plays foreground cue
     AUDIO-->>UI: Alarm triggers (audio + visual banner)
     alt Notification permission granted
@@ -505,7 +505,7 @@ sequenceDiagram
 | **Offline Functionality** | 100% P0 features work offline after first load | Core Lighthouse categories + static PWA assertion + manual test |
 | **Bundle Size (gzipped)** | < 100KB JS + CSS | `vite build --report` |
 | **Zero Client Secrets** | No API keys, tokens, or secrets in bundle | Literal-assignment-only grep (type fields such as `aiApiKey?: string` and YAML names such as `VERCEL_TOKEN` are not values); plus an assertion that the AI key is never sent to a non-localhost endpoint and never logged |
-| **CSP Compliance** | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com http://localhost:*` | CSP header + CSP evaluator |
+| **CSP Compliance** | `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com http://localhost:* http://127.0.0.1:*` | CSP header + CSP evaluator (allows both loopback aliases so Vite/Hero dev and production preview cannot break offline checks) |
 | **Accessibility** | WCAG 2.1 AA (contrast, keyboard, live regions) | axe-core CI + manual audit |
 | **JSON Export/Import** | Round-trip fidelity 100% | Integration test |
 | **Free-Tier / Compliance** | Open-Meteo free tier is non-commercial + per-IP rate-limited (600/min, 5k/hr, 10k/day); demo at $0 OK, commercial/paid tier needs paid plan or proxy; CC BY 4.0 attribution link required next to the widget | TRD §5 contract + PRD §7 risk table |

@@ -2,9 +2,9 @@
 title: Product Requirements Document (PRD): Personalized Accountability Partner
 type: master-file
 tags: [master-file, prd, aidlc, personalized-accountability-partner]
-version: "1.3"
-date: 2026-12-23
-status: ready-for-audit — spec-complete; AGY lock required
+version: "1.4"
+date: 2026-12-24
+status: ready-for-audit v1.4 — docs-only state reconciled (no code/CI/PWA on disk; T-01 Executor-Owned); spec-complete; AGY lock required
 owner_planner: "@product-discovery-ideation"
 auditor: antigravity
 target_repo_path: "docs/master-files/01-prd.md"
@@ -22,7 +22,7 @@ target_repo_path: "docs/master-files/01-prd.md"
 |---|---|
 | **Project Name** | Personalized Accountability Partner |
 | **Repository** | https://github.com/AEAndres-dev/personalized-accountability-partner.git |
-| **Version / Status** | v1.3 / Locked (v1.2 In review superseded) |
+| **Version / Status** | v1.4 / ready-for-audit (AGY lock required); v1.3 in review superseded |
 | **Planner Owner** | @product-discovery-ideation |
 | **Scope Guardrail** | @project-manager-scope-guardrail |
 | **Auditor** | Antigravity |
@@ -85,7 +85,7 @@ target_repo_path: "docs/master-files/01-prd.md"
 | **Core Loop Completion** | User completes primary workflow (time-in → Pomodoro × 3 → time-out → streak++) in <60s | Manual / E2E test |
 | **Zero-Cost Hosting & Local Ownership** | $0/mo hosting; 100% local state exportable via JSON | 02-trd.md + CI |
 | **Test & Audit Gate** | 100% P0 stories covered; 0 CodeRabbit blockers | 06-implementation-plan.md |
-| **Offline-First Functionality** | All P0 features work offline after first load (Service Worker cached) | Lighthouse PWA audit |
+| **Offline-First Functionality** | All P0 features work offline after first load (Service Worker cached) | Core Lighthouse categories only (performance/accessibility/best-practices/SEO; Lighthouse 13.9.1 has no PWA category) + `npm run pwa:assert` static checks (manifest fields, 192/512 dimensions, offline.html precache) — **no Lighthouse PWA ≥90**; manual offline toggle |
 | **Alarm Honesty** | Foreground ≈ ±500 ms; background best-effort up to ~60 s late; closed tab never | Manual QA + mocked-clock test; documented in 02-trd.md §4.3 |
 | **AI Companion Fallback** | Deterministic positive notes served when local LLM endpoint unavailable | Integration test |
 

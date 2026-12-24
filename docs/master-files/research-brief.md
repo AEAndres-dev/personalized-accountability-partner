@@ -2,9 +2,9 @@
 title: Ground-Truth Research Brief: Personalized Accountability Partner
 type: research-brief
 tags: [research, ground-truth, aidlc, personalized-accountability-partner]
-version: "1.2"
-date: 2026-12-23
-status: "signed — specialist conditional sign-off recorded 2026-12-23 (research verified, C-03 closed); AGY lock pending"
+version: "1.3"
+date: 2026-12-24
+status: "signed v1.3 — 2026-12-23 specialist conditional sign-off recorded (research scope only; C-03 closed); 2026-12-24 cross-reference updated to 02 v1.6; AGY lock pending"
 researcher: "@project-manager-scope-guardrail (via web_search/web_extract); @ground-truth-mcp-research-specialist sign-off RECORDED 2026-12-23 (conditional: research scope only; C-03 closed)"
 reviewer: "@senior-system-architect"
 ---
@@ -13,7 +13,7 @@ reviewer: "@senior-system-architect"
 
 > **All facts below are verified against official documentation (MDN, W3C, vendor docs) as of 2026-12-23. No hallucinated APIs or versions.**
 
-> **Status: §1, §2, §3, §5, §9 and §10 are superseded by `02-trd.md` v1.5 (authoritative); this brief is retained for provenance only.** §3's audio-clock/throttling claims and §5's "alarm times in settings" row conflict with 02; §1's `^` version ranges are stale (resolved pins now in 02 §3/§8); §2's `current_weather=true` is legacy (use `current=temperature_2m,...` + CC BY attribution); §9's `--only-categories=pwa` is obsolete (Lighthouse 13.9.1 has no PWA category — core categories + `pwa:audit`); §10's "survives tab throttling" claim is false (throttling exempts audio playing, not the audio clock; deadline math + `visibilitychange` resync governs). Do not copy superseded rows.
+> **Status: §1, §2, §3, §5, §9 and §10 are superseded by `02-trd.md` v1.6 (authoritative); this brief is retained for provenance only.** §3's audio-clock/throttling claims and §5's "alarm times in settings" row conflict with 02; §1's `^` version ranges are stale (resolved pins now in 02 §3/§8); §2's `current_weather=true` is legacy (use `current=temperature_2m,...` + CC BY attribution); §9's `--only-categories=pwa` is obsolete (Lighthouse 13.9.1 has no PWA category — core categories + `pwa:audit`); §10's "survives tab throttling" claim is false (throttling exempts audio playing, not the audio clock; deadline math + `visibilitychange` resync governs). Do not copy superseded rows.
 
 ---
 

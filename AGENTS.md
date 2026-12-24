@@ -2,9 +2,9 @@
 title: AGENTS.md — Personalized Accountability Partner
 type: agents-md
 tags: [agents-md, guardrails, aidlc, personalized-accountability-partner]
-version: "1.5"
-date: 2026-12-23
-status: ready-for-audit — C-03 closed in 02; specialist sign-off conditional; AGY lock required
+version: "1.6"
+date: 2026-12-24
+status: ready-for-audit v1.6 — L-02 closed (05-slot vacancy documented); docs-only state recorded; C-03 closed in 02; specialist sign-off conditional; AGY lock required
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "AGENTS.md"
@@ -27,11 +27,14 @@ target_repo_path: "AGENTS.md"
   - App Flow & EARS Stories: [docs/master-files/03-app-flow.md](docs/master-files/03-app-flow.md)
   - Design Brief & Tokens: [docs/master-files/04-design-brief.md](docs/master-files/04-design-brief.md)
   - Implementation Plan: [docs/master-files/06-implementation-plan.md](docs/master-files/06-implementation-plan.md)
-  - Research Brief: [docs/master-files/research-brief.md](docs/master-files/research-brief.md)
+  - **Research Brief:** [docs/master-files/research-brief.md](docs/master-files/research-brief.md)
+  - **05 slot: intentionally vacant.** No `05-*.md` exists by design — numbering stops at `06`. `AGENTS.md` is a lightweight root harness, **not** a seventh master file, and `docs/audit-reports/` holds dated audit records (not numbered specs). Any tooling that assumes six numbered master files must treat `06-implementation-plan.md` as the sixth and `research-brief.md` as supporting evidence.
 
 ---
 
 ## 2. Repository Directory Map
+
+> **Current on-disk state (2026-12-24): docs-only.** Commit `7a84af5` deleted all scaffold/code/CI/PWA/script files (`public/`, `src/`, `tests/`, `scripts/`, `.github/`, `vite.config.ts`, `tsconfig.json`, `package.json`, `index.html` are all absent; backup tag `archive/hermes-premature-scaffold`). The tree below is the **target** layout for T-01, not the current state — T-01 is Not Started / Executor-Owned and creates it from scratch.
 
 ```text
 .

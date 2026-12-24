@@ -2,9 +2,9 @@
 title: Implementation Plan: Personalized Accountability Partner
 type: master-file
 tags: [master-file, implementation-plan, aidlc, personalized-accountability-partner]
-version: "1.6"
-date: 2026-12-23
-status: Locked v1.6 — spec-complete; T-07 requirement trace aligned to enforced ESLint no-restricted-syntax; QA/CI sign-off tracked in §4 readiness gate (not implied)
+version: "1.7"
+date: 2026-12-24
+status: ready-for-audit v1.7 — docs-only state reconciled (T-01 Not Started / Executor-Owned; no scaffold, ci.yml, pins-check.mjs, or PWA assets on disk); T-07 requirement trace aligned to enforced ESLint no-restricted-syntax; QA/CI sign-off tracked in §4 readiness gate (not implied); specialist sign-off recorded 2026-12-23 (conditional research scope; C-03 closed); AGY lock pending
 owner_planner: "@project-manager-scope-guardrail"
 auditor: antigravity
 target_repo_path: "docs/master-files/06-implementation-plan.md"
@@ -14,7 +14,7 @@ target_repo_path: "docs/master-files/06-implementation-plan.md"
 
 > **Scope Rule:** This plan breaks the TRD into atomic, scope-bounded tasks. Each task carries: ID → scope (F/US) → files touched → acceptance criteria (verifiable assertions) → exact command that proves it. **Never expand scope** beyond F-01…F-10 / US-01…US-09. Non-goals in `01-prd.md` §5 are hard blocks. F-10 (theme toggle) is P2/deferred and is **not** Phase-1 build work.
 
-**v1.2 revision basis:** `02-trd.md` **v1.5 Locked** (Lighthouse category fix, all-pin `npm ls`, one-AudioContext-per-firing, no-restricted-syntax trace). v1.1 folded the 02 v1.3 corrections. v1.2 adds: T-01 **migrated `src/types/index.ts` to 02 §4.2 v1.5** (done: verbatim §4.2 extraction, alarm fields only in the migration comment, `createDefaultSettings()` + `endsAt`/`lastTickAt`, no frozen `DEFAULT_SETTINGS`); T-09/T-10 replace "Lighthouse PWA ≥90" with **core Lighthouse categories + `npm run pwa:assert`**; T-10 coverage path corrected to **`vitest.config.ts`**; staged two-job coverage documented with verbatim commands. Companion statuses: `01` v1.3 / `03` v1.4 / `04` v1.3 Locked; `02` v1.5 Locked; `AGENTS.md` v1.5 Locked; `research-brief` v1.1 Verified (banner applied).
+**v1.2 revision basis:** `02-trd.md` **v1.5 ready-for-audit** (Lighthouse category fix, all-pin `npm ls`, one-AudioContext-per-firing, no-restricted-syntax trace). v1.1 folded the 02 v1.3 corrections. v1.2 adds: T-01 **migrated `src/types/index.ts` to 02 §4.2 v1.5** (done at the time: verbatim §4.2 extraction, alarm fields only in the migration comment, `createDefaultSettings()` + `endsAt`/`lastTickAt`, no frozen `DEFAULT_SETTINGS`) — that file no longer exists on disk (see §1); T-09/T-10 replace "Lighthouse PWA ≥90" with **core Lighthouse categories + `npm run pwa:assert`**; T-10 coverage path corrected to **`vitest.config.ts`**; staged two-job coverage documented with verbatim commands. Companion statuses: `01` v1.4 / `03` v1.5 / `04` v1.4 ready-for-audit; `02` v1.6 ready-for-audit; `AGENTS.md` v1.6 ready-for-audit; `research-brief` v1.2 signed (conditional; C-03 closed; AGY lock pending).
 
 **Stack (exact pins, per 02 v1.5 + package.json):** Vite 6.4.6 + React 19.3.1 + TypeScript 5.9.3; react-router-dom 7.18.8; Zustand 5.1.1 + idb 8.0.4; date-fns 4.4.0; vite-plugin-pwa 0.21.2 + Workbox 7.4.1; Vitest 3.2.7 + @vitest/coverage-v8 3.2.7 + jsdom 25.0.1 + @testing-library/react 16.3.3 + @testing-library/jest-dom 6.9.1; axe-core 4.14.1 (test-only); zod 4.6.7 (runtime — no typebox, no DOMPurify); ESLint 9.39.5 + typescript-eslint 8.77.0 + Prettier 3.10.3; @types/react 19.3.4 / @types/react-dom 19.3.0; @vitejs/plugin-react 4.7.0; lucide-react 0.460.0. CI pins Node 22/24 (not local 26). **No backend, no keys, $0 static hosting.**
 
@@ -31,13 +31,14 @@ target_repo_path: "docs/master-files/06-implementation-plan.md"
 
 ---
 
-## 1. Scaffold First (harden — do not re-create)
+## 1. T-01 — Foundation Scaffold (Executor-Owned; Not Started)
 
-The scaffold exists (`package.json`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `index.html`, `src/types/index.ts`, `src/App.tsx`, `src/index.css`, `public/icons/`). T-01 re-scopes to **harden the existing baseline and migrate the types**; it no longer creates them.
+> **Repository state: docs-only.** Since `7a84af5` (`chore: reset repo to docs-only for executor-owned T-01 scaffold`) the working tree contains only `docs/`, `.aidlc/`, root `AGENTS.md`, and `.gitignore`. There is **no** `package.json`, `vite.config.ts`, `vitest.config.ts`, `tsconfig.json`, `index.html`, `src/`, `scripts/`, `.github/workflows/`, or `public/` on disk — the pre-reset scaffold, CI workflow, PWA icons/offline shell, and helper scripts were all deleted (backup: git tag `archive/hermes-premature-scaffold`). **No scaffold, `ci.yml`, `pins-check.mjs`, or PWA icon exists today.** T-01 is **Not Started / Executor-Owned (KiroCrew)** and creates the foundation from scratch; the planner has written zero code.
 
-### T-01 — Harden scaffold + migrate `src/types/index.ts` to 02 §4.2 v1.5
+### T-01 — Create foundation scaffold + migrate `src/types/index.ts` to 02 §4.2 v1.5
+> **STATUS: Not Started / Executor-Owned (KiroCrew).** No file in this task exists on disk. The Executor writes only after Antigravity approves the handoff card. The pre-reset migration is recorded for provenance only and is **not** a ship-able artifact.
 - **Scope:** foundation for all F-01…F-09 / US-01…US-09; **types migration is a T-01 file edit, not a verification-only item.**
-- **Files touched:** `public/icons/` **real** exports — 192/512 `any maskable` inside the 80% safe zone, 180 apple-touch, favicon — **no 1×1 placeholders**; `index.html` icon links (`icon` + `apple-touch-icon`); replace or explicitly mark scaffold-only the `setInterval` clock placeholder (AGENTS §4.5 forbids it as a durable clock — must not ship deployable). **`src/types/index.ts`:** remove the six alarm fields (`timeInEnabled/timeInTime/timeOutEnabled/timeOutTime/alarmSoundEnabled/alarmVolume`), add `createDefaultSettings()` (version 2, fresh `updatedAt` — not a module-load constant), add `PomodoroState.endsAt`/`lastTickAt`, and align the `pomodoro` record shape with 02 §4.2/§4.4. Drop `public/manifest.webmanifest` (vite-plugin-pwa generates `dist/manifest.webmanifest`) and `src/styles.css` (`main.tsx` imports `src/index.css`).
+- **Files created:** `package.json` (exact pins from 02 §3), `vite.config.ts` (Workbox `skipWaiting`/`clients.claim`, update prompt, `navigateFallback: 'offline.html'`), `tsconfig.json`, `index.html` with `<link rel="icon">` + `<link rel="apple-touch-icon">`, `src/main.tsx` → `src/index.css` (no `src/styles.css`), `src/types/index.ts` per 02 §4.2 v1.5, and `public/icons/` **real** exports — 192/512 `any maskable` inside the 80% safe zone, 180 apple-touch, favicon — **no 1×1 placeholders**. Drop any pre-existing `public/manifest.webmanifest` (vite-plugin-pwa generates `dist/manifest.webmanifest`) and any `setInterval`-based clock placeholder (AGENTS §4.5 forbids it as a durable clock — must not ship deployable). **`src/types/index.ts`:** create with no six v1 alarm fields, `createDefaultSettings()` (version 2, fresh `updatedAt` — not a module-load constant), `PomodoroState.endsAt`/`lastTickAt`, and align the `pomodoro` record shape with 02 §4.2/§4.4.
 - **Acceptance criteria:**
   1. `npm run typecheck` exits 0.
   2. `npm run build` emits `dist/` with `manifest.webmanifest` + `sw.js` + 11 precache entries.
@@ -46,7 +47,7 @@ The scaffold exists (`package.json`, `vite.config.ts`, `vitest.config.ts`, `tsco
   5. No dependency outside 02 §3; zod 4.6.7 runtime, axe-core/lighthouse dev-only; direct deps exact in package.json + lock.
   6. Placeholder timer replaced or explicitly scaffold-only/blocked from deploy.
 - **Verify:** `npm ci && npm run typecheck && npm run build` + manifest/dimension check (CI assertion in T-10).
-- **Status (2026-12-23):** `src/types/index.ts` **migration landed and verified** — it is a verbatim extraction of 02 §4.2 v1.5; the six v1 alarm fields appear **only in the §4.2 migration comment**, not as live interface fields; `createDefaultSettings()` (version 2, fresh `updatedAt`) and `PomodoroState.endsAt`/`lastTickAt` are present; no frozen `DEFAULT_SETTINGS` const; `tsc --noEmit` exits 0. T-02 can proceed against these types.
+- **Status (2026-12-24):** **Not Started / Executor-Owned.** The pre-reset scaffold contained a `src/types/index.ts` that was a verbatim extraction of 02 §4.2 v1.5 and passed `tsc --noEmit`; that file was **deleted** in `7a84af5`. The Executor must **re-create** it from 02 §4.2 v1.5 (verbatim) rather than treat the old migration as a ship-able artifact. T-02 must not begin until T-01 acceptance criteria 1–4 are met and Antigravity has approved.
 
 ---
 
@@ -133,7 +134,7 @@ The scaffold exists (`package.json`, `vite.config.ts`, `vitest.config.ts`, `tsco
 
 ### T-10 — CI + deploy split + staged coverage + assertions (six secret-free steps)
 - **Scope:** F-08/F-09 delivery + coverage + delivery safety; US-09; all.
-- **Files touched:** `.github/workflows/ci.yml` (6 secret-free steps: `npm ci` → `typecheck` → `lint` → staged coverage (two jobs) → `build` → `pwa:audit`; **exists and wired**, awaiting first push), staged coverage across **`vitest.config.logic.ts` + `vitest.config.components.ts`** (the legacy all-src `vitest.config.ts` must not retain the global 80% gate), `scripts/pwa-assert.mjs` + `scripts/pwa-audit.mjs` (CI lane), `.gitignore` (full list incl. `node_modules/`, `dist/`, `coverage/`, `.lighthouse/`, `.env*`, `*.local`, `*.tsbuildinfo`, `.vite/`, `test-results/`, `playwright-report/`), literal-only secret-grep step, `npm ls` pin gate (ALL 02 pins incl `@types`), offline.html precache assertion, icon-dimension check, maskable-purpose assertion, `vercel.json`/`public/_headers` (`sw.js` no-cache, manifest MIME), **deploy split** (preview deploy in a separate conditional workflow or platform Git integration — never in the required six-step job so PRs without tokens stay green).
+- **Files touched:** `.github/workflows/ci.yml` (6 secret-free steps: `npm ci` → `typecheck` → `lint` → staged coverage (two jobs) → `build` → `pwa:audit`; **to create — no workflow exists on disk**, deleted in `7a84af5`), staged coverage across **`vitest.config.logic.ts` + `vitest.config.components.ts`** (the legacy all-src `vitest.config.ts` must not retain the global 80% gate), `scripts/pwa-assert.mjs` + `scripts/pwa-audit.mjs` (CI lane), `.gitignore` (already present; confirm full list incl. `node_modules/`, `dist/`, `coverage/`, `.lighthouse/`, `.env*`, `*.local`, `*.tsbuildinfo`, `.vite/`, `test-results/`, `playwright-report/`), literal-only secret-grep step, `npm ls` pin gate (ALL 02 pins incl `@types`), offline.html precache assertion, icon-dimension check, maskable-purpose assertion, `vercel.json`/`public/_headers` (`sw.js` no-cache, manifest MIME), **deploy split** (preview deploy in a separate conditional workflow or platform Git integration — never in the required six-step job so PRs without tokens stay green).
 - **Acceptance criteria:**
   1. Six steps run in order, secret-free; deploy separate (PRs without tokens green). **`pwa:audit` owns preview serve + cleanup** (build → assert → serve `dist` on :4173 → Lighthouse 13 core categories → stop server).
   2. **Staged coverage, two jobs, verbatim:** Job A — `npm run test:coverage:logic` — include `src/services/**`, `src/stores/**`, `src/adapters/**`, `src/utils/**` (+`src/types/index.ts` only if exercised), all four metrics ≥80, **blocking**, per-job report. Job B — `npm run test:coverage:components` — include `src/components/**` + `src/App.tsx`, thresholds explicitly 0/report-only now, **ratchet floor 50% branch before READY-FOR-AUDIT**, per-job report, before/after numbers in the ratchet PR. Full suite runs twice; `src/types` excluded or exercised; the old global all-src 80 must not leak into Job A.
@@ -142,7 +143,7 @@ The scaffold exists (`package.json`, `vite.config.ts`, `vitest.config.ts`, `tsco
   5. CI asserts `test -f public/offline.html` + precache in `dist/sw.js`; icon dimension check (not 1×1); **maskable `purpose: any maskable`** in the manifest/icons.
   6. `pwa:audit` — **single entrypoint**: it runs `pwa:assert` (manifest fields, 192/512 dimensions, `offline.html` precache, `purpose: any maskable`) plus **core Lighthouse categories only** (performance/accessibility/best-practices/SEO; Lighthouse 13.9.1 has no PWA category) with **required-category presence + score floors** (perf ≥90, a11y ≥95, best-practices ≥95, SEO ≥90, or a documented exception) and **fails if `lhr.categories` is missing/empty**; **no Lighthouse PWA ≥90 and no separate assert step** (redundant). Needs Chrome + preview on an ephemeral port.
   7. Preview deploy on PR (separate); PR + CodeRabbit; post `READY-FOR-AUDIT` to `#aidlc-office` mentioning `@antigravity`.
-- **Verify:** push branch → green six steps (two coverage jobs) + separate deploy job; assert CI checks (assert fails loudly on 1×1 icons/missing `offline.html`); clean `.gitignore` (no `node_modules`/`dist`/`coverage`/`.lighthouse` staged); then flag readiness for Antigravity. **T-10 status:** `ci.yml` is wired locally but **not yet pushed** — the first commit/push (with a clean baseline) is the remaining gate for a real Actions run + PR/CodeRabbit.
+- **Verify:** push branch → green six steps (two coverage jobs) + separate deploy job; assert CI checks (assert fails loudly on 1×1 icons/missing `offline.html`); clean `.gitignore` (no `node_modules`/`dist`/`coverage`/`.lighthouse` staged); then flag readiness for Antigravity. **T-10 status: Not Started / Executor-Owned (KiroCrew).** No `ci.yml`, `scripts/pins-check.mjs`, or PWA assets exist on disk (all deleted in `7a84af5`). The first commit/push on a clean baseline is the gate for a real Actions run + PR/CodeRabbit.
 
 ---
 
@@ -150,25 +151,38 @@ The scaffold exists (`package.json`, `vite.config.ts`, `vitest.config.ts`, `tsco
 
 - [ ] Every entity/enum in 02 §4.2 (`Task`, `StreakState`, `AIAdapterRequest/Response`, `AlarmSchedule` incl. `snoozeUntil`, `PomodoroState` incl. `endsAt`/`lastTickAt`, `AppSettings`) used identically in 01/03 (grep).
 - [ ] `src/types/index.ts` migrated to 02 §4.2 v1.5 in T-01 (no alarm fields, `createDefaultSettings`, pomodoro shape).
-- [ ] **Seven stores incl. `pomodoro`**; alarms canonical / settings alarm-free (02 §4.1 row 136 closed); snooze persists `snoozeUntil` in 03 v1.3.
+- [ ] **Seven stores incl. `pomodoro`**; alarms canonical / settings alarm-free (02 §4.1 row 136 closed); snooze persists `snoozeUntil` in 03 v1.4.
 - [ ] Alarm guarantee table present: foreground ≈±500 ms, background ≤~60 s, closed tab never; F-02 reminder not safety-critical; one AudioContext/one oscillator per firing, kept running while an alarm may fire.
 - [ ] No suspend-on-hide; one-shot wake exception only for snooze/resume/visibility; `performance.now()` in-frame only.
 - [ ] **Staged two-job coverage** with explicit include/exclude/thresholds; Job B thresholds 0 now, ratchet floor 50% branch before audit; `src/types` excluded or exercised; no global all-src 80 leak.
 - [ ] **No Lighthouse PWA ≥90 anywhere** (T-09/T-10, AGENTS §6); core categories + `pwa:assert`.
 - [ ] F-08/F-09 covered by T-09/T-02/T-10 (no orphan features).
-- [ ] AGENTS.md §3/§4/§6 commands match this plan — **AGENTS.md v1.5 Locked/synced** (write unblocked; no longer blocked).
+- [ ] AGENTS.md §3/§4/§6 commands match this plan — **AGENTS.md v1.5 ready-for-audit/synced** (write unblocked; no longer blocked).
 - [ ] Zero non-goal leakage (no auth/cloud-sync/native/TTS/paid-keys).
 - [ ] F-10 explicitly out of Phase-1 scope (deferred, not silent omission).
 
 ---
 
-## 4. Readiness Gate (post-Lock)
+## 4. Readiness Gate (post-ready-for-audit)
 
-All six master files are **Locked** (01 v1.3, 02 v1.5, 03 v1.4, 04 v1.3, AGENTS v1.5, 06 v1.6, per Hub). This gate records the *code-side* sign-off that is **not** implied by a Locked spec:
+All six master files are **ready-for-audit** (01 v1.4, 02 v1.6, 03 v1.5, 04 v1.4, AGENTS v1.6, 06 v1.7, per Hub). This gate records the *code-side* sign-off that is **not** implied by a ready-for-audit spec:
 
-1. `06-implementation-plan.md` Locked v1.6 — spec-complete; QA/CI sign-off on the *code* gate is tracked here, not claimed by the file status.
-2. `02-trd.md` v1.5 Locked; `01` v1.3 / `03` v1.4 / `04` v1.3 Locked (PD lane); `AGENTS.md` v1.5 Locked/synced.
-3. Code-side prerequisites still open (Executor/CI lane, not spec): flat ESLint config (landed), `src/types` v1.5 migration (landed), T-02…T-07 modules, smoke suite, workflow push. These do not change master-file status.
+1. `06-implementation-plan.md` ready-for-audit v1.7 — spec-complete, docs-only state reconciled; QA/CI sign-off on the *code* gate is tracked here, not claimed by the file status.
+2. `02-trd.md` v1.6 ready-for-audit; `01` v1.4 / `03` v1.5 / `04` v1.4 ready-for-audit (PD lane); `AGENTS.md` v1.6 ready-for-audit/synced.
+3. Code-side prerequisites still open (Executor/CI lane, not spec — none of them exist on disk): flat ESLint config, `src/types` v1.5 migration (T-01), T-02…T-07 modules, smoke suite, workflow push. These do not change master-file status.
 4. Specialist sign-off on `research-brief.md` (banner + §5 pointer applied).
 5. QA/CI re-run the six commands + clean `.gitignore` before `READY-FOR-AUDIT`; CI reports per-job coverage, not aggregate.
 6. Post `READY-FOR-AUDIT` to Discord `#aidlc-office` → Antigravity Alignment Audit (8-item checklist).
+
+---
+
+## Post-Audit Revision Note — 2026-12-24 (Planner, docs-only reset)
+
+> This note supersedes §1 and the T-01/T-10 status lines above for the current disk. Verdict unchanged: **ready-for-audit**, AGY lock pending.
+
+- **Repo state is docs-only.** Commit `7a84af5` deleted all 24 scaffold/code/CI/PWA/script files (backup tag `archive/hermes-premature-scaffold`). `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/`, `scripts/`, `.github/workflows/`, and `public/` **do not exist**. Any sentence claiming otherwise is stale.
+- **T-01 = Not Started / Executor-Owned (KiroCrew).** The pre-reset `src/types/index.ts` (verbatim 02 §4.2 v1.5, `tsc --noEmit` clean) was deleted and must be **re-created**, not treated as a landed artifact. T-02 must not start before T-01 AC 1–4 pass.
+- **T-10 = Not Started / Executor-Owned (KiroCrew).** No `.github/workflows/ci.yml`, no `scripts/pins-check.mjs`, no `scripts/pwa-assert.mjs`, no PWA icons/offline shell. The "clean baseline commit + first push" is the remaining gate for a real Actions run.
+- **C-01 doc half CLOSED** (02 §3 + locked block carry `@eslint/js` 9.39.5 and `globals` 14.0.0). **C-01 script half → T-10** (Executor). **C-02 → T-01/T-09** (Executor acceptance criteria; the previously verified assets no longer exist on disk). **C-03 CLOSED in 02 v1.5** at all five sites (`lastFiredAt` L295, `PomodoroState.id` L307, aiHistory cap 50 L144/L352, `generateNote(request: AIAdapterRequest)` L352/L361, `aiApiKey` redaction L187/L342).
+- **M-01 CLOSED** (§1/§3/§4 rewritten; no affirmative claims about pre-existing scaffold, CI workflow, or PWA assets remain). **M-02 CLOSED** in 01 v1.4 (Lighthouse PWA → core categories + `pwa:assert`) and 04 v1.4 (`P2 / Deferred (F-10)` badges). **M-03 CLOSED** in research-brief v1.2→v1.3 (v1.3 bumped 2026-12-24 solely to update the supersession cross-reference to 02 v1.6; signed; banner covers §1/§2/§3/§5/§9/§10). **M-04 CLOSED** in 03 v1.5 (`PomodoroFocus --> PomodoroLongBreak`; AI timeout `>3s`). **L-01 CLOSED** in 02 v1.6 (CSP adds `http://127.0.0.1:*`). **L-02 CLOSED** in AGENTS v1.6 (05-slot note). **L-03 OBSOLETE** (history only; `main` has commits, baseline is `dc3b239`).
+- **`local-gpu-worker` unavailable in this session** (no MCP servers/connectors configured), so `local_pre_audit` could not be invoked; the pre-audit was run manually with deterministic checks (frontmatter/version/status consistency, stale-claim grep, cross-file version reconciliation, schema field presence). This must be re-run through `local-gpu-worker` before `READY-FOR-AUDIT` is posted if that channel is restored.

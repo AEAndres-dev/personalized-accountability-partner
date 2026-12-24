@@ -2,9 +2,9 @@
 title: Design Brief & System Specification: Personalized Accountability Partner
 type: master-file
 tags: [master-file, design, tokens, a11y, aidlc, personalized-accountability-partner]
-version: "1.3"
-date: 2026-12-23
-status: ready-for-audit — spec-complete; AGY lock required
+version: "1.4"
+date: 2026-12-24
+status: ready-for-audit v1.4 — M-02 closed (P2 / Deferred (F-10) badges for Light mode semantics and Theme toggle); spec-complete; AGY lock required
 owner_planner: "@product-discovery-ideation"
 auditor: antigravity
 target_repo_path: "docs/master-files/04-design-brief.md"
@@ -74,7 +74,7 @@ Define semantic CSS custom properties (support Dark + Light mode; avoid hardcode
   --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.5), 0 10px 10px -5px rgba(0,0,0,0.2);
 }
 
-/* Light mode overrides */
+/* Light mode overrides — P2 / Deferred (F-10): content-free placeholders so the light path never yields undefined tokens; not required to pass the P0 audit gate. */
 @media (prefers-color-scheme: light) {
   :root {
     --bg-canvas: #f8fafc;
@@ -145,7 +145,7 @@ Define semantic CSS custom properties (support Dark + Light mode; avoid hardcode
 | **Widget Card** | `Standard, Highlighted (active alarm/timer)` | `Default, Loading (skeleton), Empty, Error/Stale` |
 | **Alert / Modal** | `Toast, Alarm Banner (full-width), Dialog, Drawer` | `Dismissible, Keyboard-trapped (Esc to close), Focus-restore` |
 | **Timer Display** | `Clock, Pomodoro, Countdown` | `Running, Paused, Complete (celebration flash), Error` |
-| **Toggle / Switch** | `Alarm On/Off, Theme, Geolocation` | `Default, Focus, Disabled, Loading (async)` |
+| **Toggle / Switch** | `Alarm On/Off, Geolocation` (P0) · `Theme` (**P2 / Deferred (F-10)** — follow the OS `prefers-color-scheme` by default; add a manual toggle only after the P0 tier ships) | `Default, Focus, Disabled, Loading (async)` |
 | **Streak Badge** | `Current, Longest` | `Default, New Record (pulse animation)` |
 
 ---

@@ -2,9 +2,9 @@
 title: App Flow & User Story Specification: Personalized Accountability Partner
 type: master-file
 tags: [master-file, app-flow, ears, aidlc, personalized-accountability-partner]
-version: "1.4"
-date: 2026-12-23
-status: ready-for-audit — spec-complete; AGY lock required
+version: "1.5"
+date: 2026-12-24
+status: ready-for-audit v1.5 — M-04 closed (focus→long-break state transition; AI timeout >3s); spec-complete; AGY lock required
 owner_planner: "@product-discovery-ideation"
 auditor: antigravity
 target_repo_path: "docs/master-files/03-app-flow.md"
@@ -58,7 +58,7 @@ stateDiagram-v2
     Idle --> PomodoroFocus: User Starts Focus
     PomodoroFocus --> PomodoroShortBreak: Focus Complete
     PomodoroShortBreak --> PomodoroFocus: Short Break Done (cycles < 4)
-    PomodoroShortBreak --> PomodoroLongBreak: Short Break Done (cycles = 4)
+    PomodoroFocus --> PomodoroLongBreak: 4th Focus Cycle Complete (cycles = 4)
     PomodoroLongBreak --> PomodoroFocus: Long Break Done
     PomodoroFocus --> Paused: User Pauses
     Paused --> PomodoroFocus: User Resumes
@@ -169,7 +169,7 @@ stateDiagram-v2
 | Condition | Detection | User-Facing Behavior | Recovery Action |
 |---|---|---|---|
 | **Corrupt Local Storage / IndexedDB** | `JSON.parse` failure / `IDBObjectStore` error | Non-blocking toast; reset affected store to safe defaults | Backup raw JSON before reset; log to console |
-| **Network / API Timeout** | `AbortController` > 5s (Weather, AI) | Show stale/fallback badge; inline "Retry" | Manual retry button; exponential backoff |
+| **Network / API Timeout** | `AbortController` > 5s (Weather); > 3s (AI) | Show stale/fallback badge; inline "Retry" | Manual retry button; exponential backoff |
 | **Permission Denied (Notifications)** | `Notification.permission === "denied"` | In-app visual + audio alert via Web Audio API | Settings hint: "Enable notifications for system alerts" |
 | **Permission Denied (Geolocation)** | `GeolocationPositionError.PERMISSION_DENIED` | Fallback to default city (Manila) | Inline "Search city manually" link |
 | **Audio Context Suspended** | `AudioContext.state === "suspended"` | Auto-resume on first user interaction | `audioContext.resume()` on click/keydown; verify `state === "running"`, fall back to banner/notification |
