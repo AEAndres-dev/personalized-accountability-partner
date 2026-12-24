@@ -4,8 +4,8 @@ type: research-brief
 tags: [research, ground-truth, aidlc, personalized-accountability-partner]
 version: "1.2"
 date: 2026-12-23
-status: "Verified (PM-attributed; @ground-truth-mcp-research-specialist sign-off pending)"
-researcher: "@project-manager-scope-guardrail (via web_search/web_extract; @ground-truth-mcp-research-specialist sign-off PENDING)"
+status: "signed — specialist conditional sign-off recorded 2026-12-23 (research verified, C-03 closed); AGY lock pending"
+researcher: "@project-manager-scope-guardrail (via web_search/web_extract); @ground-truth-mcp-research-specialist sign-off RECORDED 2026-12-23 (conditional: research scope only; C-03 closed)"
 reviewer: "@senior-system-architect"
 ---
 
@@ -347,4 +347,4 @@ const OFFLINE_NOTES = [
 
 ---
 
-> **All sources cited inline.** Authored by @project-manager-scope-guardrail via direct web_search/web_extract; @ground-truth-mcp-research-specialist sign-off is REQUIRED before 02-trd.md is locked. Ready for @senior-system-architect to review and author the final TRD + AGENTS.md.
+> **All sources cited inline.** Authored by @project-manager-scope-guardrail via direct web_search/web_extract; @ground-truth-mcp-research-specialist sign-off RECORDED 2026-12-23 — conditional, research scope only, C-03 closed. 02-trd v1.5 is `ready-for-audit`; the AGY lock is still required.
