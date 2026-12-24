@@ -137,3 +137,17 @@ However, cross-checking the specs against each other and against the actual repo
   - [ ] Add the 5 missing pinned packages (`@types/react`, `@types/react-dom`, `lucide-react`, `@eslint/js`, `globals`) to `scripts/pins-check.mjs`.
   - [ ] Replace 1×1 placeholder icons with real 192×192, 512×512 (`any maskable`), 180×180 `apple-touch-icon.png`, and `favicon.ico`; add `public/offline.html` and `index.html` icon links so `npm run pwa:assert` passes.
   - [ ] Create a clean baseline commit on `main`.
+
+---
+
+## Post-Audit Revision Note — 2026-12-24 (QA/CI)
+
+> This note supersedes the stale “Live Verification” table and scorecard rows above for the current disk. The verdict remains **CONDITIONAL PASS** and the AGY lock remains pending.
+
+- `06` v1.6 status/§4 corrected with an explicit version list (01 v1.3, 02 v1.5, 03 v1.4, 04 v1.3, AGENTS v1.5, 06 v1.6), `src/types` v1.5, and “workflow push only.” The PM’s `ready-for-audit` ripple (L7, L17, L153, L159, §4 heading/items, Hub status column) is still pending.
+- `research-brief` v1.2 is signed: specialist conditional sign-off recorded 2026-12-23 (research verified, C-03 closed; AGY lock pending). No waiver.
+- C-01 closed on both halves: `pins-check.mjs` covers 29 packages and passes; `02` §3 includes `@eslint/js` 9.39.5 and `globals` 14.0.0.
+- C-02 closed on QA side: real 192/512/180 icons, multi-size `favicon.ico`, `public/offline.html`, `public/apple-touch-icon.png`, and `index.html` icon links; `npm run build` 0, `npm run pwa:assert` 0, `npm run pwa:audit` 100/100/100/91 exit 0; baseline commit `dc3b239` is on `main`.
+- C-03 closed in `02` v1.5 and `src/types`: `AlarmSchedule.lastFiredAt`, `PomodoroState.id: 'current'`, aiHistory cap 50, `generateNote(request: AIAdapterRequest)`, and the `aiApiKey` redaction/egress/import re-prompt policy. Verified by grep; `npm run typecheck` exits 0.
+- 01/02/03/04/AGENTS are `ready-for-audit`; 06 and the Hub still carry `Locked` labels pending the PM’s `ready-for-audit` ripple.
+- `audit/status-sync` commit `c603e1c` carries the status/C-03 sync; `main` is at `dc3b239`. PR to AGY pending.
