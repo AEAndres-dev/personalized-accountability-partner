@@ -4,7 +4,7 @@ type: agents-md
 tags: [agents-md, guardrails, aidlc, personalized-accountability-partner]
 version: "1.6"
 date: 2026-12-24
-status: ready-for-audit v1.6 — L-02 closed (05-slot vacancy documented); docs-only state recorded; C-03 closed in 02; specialist sign-off conditional; AGY lock required
+status: Locked (v1.6 — L-02 closed (05-slot vacancy documented); docs-only state recorded; C-03 closed in 02; specialist sign-off conditional; AGY approved 2026-12-24)
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "AGENTS.md"

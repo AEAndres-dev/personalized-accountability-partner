@@ -4,7 +4,7 @@ type: master-file
 tags: [master-file, design, tokens, a11y, aidlc, personalized-accountability-partner]
 version: "1.4"
 date: 2026-12-24
-status: ready-for-audit v1.4 — M-02 closed (P2 / Deferred (F-10) badges for Light mode semantics and Theme toggle); spec-complete; AGY lock required
+status: Locked (v1.4 — M-02 closed (P2 / Deferred (F-10) badges for Light mode semantics and Theme toggle); spec-complete; AGY approved 2026-12-24)
 owner_planner: "@product-discovery-ideation"
 auditor: antigravity
 target_repo_path: "docs/master-files/04-design-brief.md"

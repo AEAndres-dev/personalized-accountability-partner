@@ -4,7 +4,7 @@ type: master-file
 tags: [master-file, trd, architecture, aidlc, personalized-accountability-partner]
 version: "1.6"
 date: 2026-12-24
-status: ready-for-audit v1.6 — L-01 closed (CSP adds `http://127.0.0.1:*`); §6.2 audio-clock vs wall-clock deadline disambiguated; C-01 doc half / C-03 closed; specialist sign-off recorded 2026-12-23 (conditional research scope); AGY lock pending
+status: Locked (v1.6 — L-01 closed (CSP adds `http://127.0.0.1:*`); §6.2 audio-clock vs wall-clock deadline disambiguated; C-01 doc half / C-03 closed; specialist sign-off recorded 2026-12-23 (conditional research scope); AGY approved 2026-12-24)
 owner_planner: "@senior-system-architect"
 auditor: antigravity
 target_repo_path: "docs/master-files/02-trd.md"

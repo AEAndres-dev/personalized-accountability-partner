@@ -4,7 +4,7 @@ type: master-file
 tags: [master-file, implementation-plan, aidlc, personalized-accountability-partner]
 version: "1.7"
 date: 2026-12-24
-status: ready-for-audit v1.7 — docs-only state reconciled (T-01 Not Started / Executor-Owned; no scaffold, ci.yml, pins-check.mjs, or PWA assets on disk); T-07 requirement trace aligned to enforced ESLint no-restricted-syntax; QA/CI sign-off tracked in §4 readiness gate (not implied); specialist sign-off recorded 2026-12-23 (conditional research scope; C-03 closed); AGY lock pending
+status: Locked (v1.7 — docs-only state reconciled; T-01/T-10 Not Started Executor-Owned; T-07 aligned to enforced ESLint no-restricted-syntax; QA/CI code gate tracked in §4; specialist sign-off conditional 2026-12-23; AGY approved 2026-12-24)
 owner_planner: "@project-manager-scope-guardrail"
 auditor: antigravity
 target_repo_path: "docs/master-files/06-implementation-plan.md"
@@ -178,7 +178,7 @@ All six master files are **ready-for-audit** (01 v1.4, 02 v1.6, 03 v1.5, 04 v1.4
 
 ## Post-Audit Revision Note — 2026-12-24 (Planner, docs-only reset)
 
-> This note supersedes §1 and the T-01/T-10 status lines above for the current disk. Verdict unchanged: **ready-for-audit**, AGY lock pending.
+> This note supersedes §1 and the T-01/T-10 status lines above for the current disk. Verdict: **Locked (AGY approved 2026-12-24)** — ready for KiroCrew T-01 handoff.
 
 - **Repo state is docs-only.** Commit `7a84af5` deleted all 24 scaffold/code/CI/PWA/script files (backup tag `archive/hermes-premature-scaffold`). `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/`, `scripts/`, `.github/workflows/`, and `public/` **do not exist**. Any sentence claiming otherwise is stale.
 - **T-01 = Not Started / Executor-Owned (KiroCrew).** The pre-reset `src/types/index.ts` (verbatim 02 §4.2 v1.5, `tsc --noEmit` clean) was deleted and must be **re-created**, not treated as a landed artifact. T-02 must not start before T-01 AC 1–4 pass.
