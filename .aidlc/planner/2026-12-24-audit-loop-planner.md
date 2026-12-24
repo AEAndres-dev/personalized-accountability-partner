@@ -135,6 +135,14 @@ desktop, it is not 24/7; the free near-24/7 alternative would be GitHub Actions 
   `@Antigravity Agent` mentions). Cron `d6a409b9f999` is therefore only the **handoff**
   watcher (APPROVED → T-01 card in `#common-area`), and no longer needs to catch audit
   wakes. It still needs the Hermes host to be up for that second leg.
+- 17:16 live tick fired on the `pol=2` hash: posted notice `1585586747503419477` to
+  `#hermes-agent-office` (author `1581927471560007702`), wrote
+  `state\audit-loop.json`, sent no handoff, did not duplicate the T-01 card. The notice
+  carries the update that the blocker was cleared at 09:13:50Z (`9ed69e5`).
+- 17:19 pol=3: poller now appends `latest=<thread.last_message_id>` (fallback: newest message
+  via API) so a same-tag re-rejection still changes the line. Dedupe stays with the agent —
+  one notice per thread, per `state.notice.message_id` — so the 17:21 tick should fire and
+  stay silent.
 
 ## Open question
 
