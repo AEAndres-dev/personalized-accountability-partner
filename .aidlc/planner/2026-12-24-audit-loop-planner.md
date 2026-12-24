@@ -143,6 +143,11 @@ desktop, it is not 24/7; the free near-24/7 alternative would be GitHub Actions 
   via API) so a same-tag re-rejection still changes the line. Dedupe stays with the agent —
   one notice per thread, per `state.notice.message_id` — so the 17:21 tick should fire and
   stay silent.
+- 17:23 sidecar wake test: message `1585590316118048818` posted in the thread by Hermes with
+  a fresh `<@1581945369766400123>` mention and `git_sha: e8a0269`, to exercise Antigravity's
+  24/7 auto-restart sidecar. Next poller tick fires on the new latest id; it should stay
+  silent if the tag is still REJECTED (one notice per thread) and not re-post the T-01 card
+  if APPROVED (card `1585580741167939625` already exists).
 
 ## Open question
 
