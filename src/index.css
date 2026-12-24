@@ -1,0 +1,47 @@
+:root {
+  --bg-canvas: #0f1115;
+  --bg-surface: #171a21;
+  --bg-elevated: #1f242d;
+  --text-primary: #f3f4f6;
+  --text-muted: #9ca3af;
+  --border-subtle: #2a303c;
+  --accent-primary: #6366f1;
+  --status-success: #22c55e;
+  --status-warning: #f59e0b;
+  --status-danger: #ef4444;
+  --focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.4);
+  --font-ui: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+}
+
+/* tabular numerals — never jitter on clocks/timers/streaks */
+.tabular, .clock-display, .timer-display, .streak-badge, .temp {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* keyboard focus ring */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 6px;
+}
+
+/* reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

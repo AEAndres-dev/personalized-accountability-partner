@@ -1,0 +1,18 @@
+
+# AIDLC ephemeral agent scratchpads & executor logs
+.aidlc/planner/startup-agents-artifacts/
+.aidlc/executor/dev-logs/
+
+# Dependencies & build artifacts (never commit)
+node_modules/
+dist/
+coverage/
+.lighthouse/
+test-results/
+playwright-report/
+
+# Env / local / build caches
+.env*
+*.local
+*.tsbuildinfo
+.vite/
