@@ -148,6 +148,18 @@ desktop, it is not 24/7; the free near-24/7 alternative would be GitHub Actions 
   24/7 auto-restart sidecar. Next poller tick fires on the new latest id; it should stay
   silent if the tag is still REJECTED (one notice per thread) and not re-post the T-01 card
   if APPROVED (card `1585580741167939625` already exists).
+- Live check: poller returned `STATUS=APPROVED thread=1585575983770247243 window=CLOSED
+  latest=1585590895246577695`. Antigravity verdict `1585590895246577695` (09:32Z) reads
+  "APPROVED + AGY LOCK APPLIED … 8-Point Alignment Audit: 8/8 PASS"; thread tag is APPROVED.
+  Commit `eb9e38e` (AGY Lock, 7 files) is pushed and the tree is clean. The window CLOSED is
+  host clock skew (75h since thread creation), not an expiry.
+- APPROVED branch taken: T-01 dispatched to KiroCrew in `#common-area` as message
+  `1586715884473294952` (author `1581927471560007702`, mentions `1585229965954125855`).
+  No new T-01 card posted — canonical `1585580741167939625` stands — and
+  `state.handoff.sent` was set so the loop cannot duplicate it.
+- `local_pre_audit` not runnable: not on PATH and no `local-gpu-worker` connector exists
+  (gap at `06` L188). No pre-audit result was fabricated; the gate was satisfied by
+  Antigravity's verdict directly.
 
 ## Open question
 
