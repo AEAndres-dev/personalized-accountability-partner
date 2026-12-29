@@ -1,15 +1,10 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig } from 'vitest/config';
 
+// T-01 minimal suite runner. T-10 replaces the aggregate coverage gate with the
+// staged two-job configs (vitest.config.logic.ts / vitest.config.components.ts);
+// this file intentionally sets NO global coverage thresholds.
 export default defineConfig({
   test: {
-    environment: 'jsdom',
-    globals: true,
-    include: ['tests/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
-    coverage: {
-      provider: 'v8',
-      thresholds: { branches: 80, lines: 80, functions: 80, statements: 80 },
-      include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/main.tsx', 'src/**/*.d.ts']
-    }
-  }
-})
+    include: ['tests/**/*.test.ts'],
+  },
+});

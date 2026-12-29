@@ -1,41 +1,50 @@
-import js from '@eslint/js'
-import globals from 'globals'
-import tseslint from 'typescript-eslint'
-
-const vitestGlobals = {
-  afterAll: 'readonly',
-  afterEach: 'readonly',
-  beforeAll: 'readonly',
-  beforeEach: 'readonly',
-  describe: 'readonly',
-  expect: 'readonly',
-  it: 'readonly',
-  test: 'readonly',
-  vi: 'readonly'
-}
+import js from '@eslint/js';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'coverage/**', '.lighthouse/**', 'node_modules/**', '.aidlc/**', 'test-results/**', 'playwright-report/**'] },
+  {
+    ignores: [
+      'dist/**',
+      'coverage/**',
+      'node_modules/**',
+      '.lighthouse/**',
+      'test-results/**',
+      'playwright-report/**',
+      'graphify-out/**',
+      'docs/**',
+      '.aidlc/**',
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
-    files: ['scripts/**/*.{js,mjs,cjs}', 'eslint.config.js'],
-    languageOptions: { globals: globals.node }
-  },
-  {
-    files: ['src/**/*.{ts,tsx}', 'tests/**/*.{ts,tsx}'],
-    languageOptions: { globals: { ...globals.browser, ...vitestGlobals } }
-  },
-  {
-    files: ['**/*.{ts,tsx,js,jsx,mjs,cjs}'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: {
+        ...globals.browser,
+      },
+    },
     rules: {
+      // TRD §7 security baseline: AI notes render as React text only.
+      // dangerouslySetInnerHTML is banned outright; no DOMPurify dependency.
       'no-restricted-syntax': [
         'error',
         {
           selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
-          message: 'dangerouslySetInnerHTML is banned; render text or sanitize explicitly.'
-        }
-      ]
-    }
-  }
-)
+          message:
+            'dangerouslySetInnerHTML is banned. Render AI/companion output as React text (default escaping).',
+        },
+      ],
+    },
+  },
+  {
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+);

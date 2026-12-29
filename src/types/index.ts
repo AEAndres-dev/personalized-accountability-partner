@@ -7,36 +7,36 @@ export interface AppSettings {
   // Timezone
   timezone: string;                    // IANA tz, e.g., "Asia/Manila" (default)
   useSystemTimezone: boolean;          // true = auto-detect via Intl
-  
+
   // Theme
   theme: 'dark' | 'light' | 'system';  // default: 'dark'
-  
+
   // Time-In / Time-Out Alarms
     // Canonical in the `alarms` store (§4.3): enabled/time/soundEnabled/volume/snoozeUntil/nextFireTimestamp.
     // v1 settings fields (timeInEnabled/timeInTime/timeOutEnabled/timeOutTime/alarmSoundEnabled/alarmVolume)
     // are migrated into `alarms` on first load and must not be read as live settings.
-  
+
   // Pomodoro
   pomodoroFocusMinutes: number;        // default: 25
   pomodoroShortBreakMinutes: number;   // default: 5
-  pomodoroLongBreakMinutes: number;    // default: 15
+  pomodoroLongBreakMinutes: number;   // default: 15
   pomodoroAutoStartBreaks: boolean;    // default: true
-  pomodoroAutoStartFocus: boolean;     // default: false
-  
+  pomodoroAutoStartFocus: boolean;    // default: false
+
   // Weather
   weatherCity: string;                 // default: "Manila"
   weatherLatitude?: number;            // set if geolocation used
   weatherLongitude?: number;
   weatherUseGeolocation: boolean;      // default: false
   weatherUnit: 'celsius' | 'fahrenheit'; // default: 'celsius'
-  
+
   // AI Companion
   aiEndpoint: string;                  // e.g., "http://localhost:11434/v1" or ""
-  aiApiKey?: string;                   // optional, for Unsloth Studio
+  aiApiKey?: string;                   // optional, for Unsloth Studio; never in automatic backups; US-09 export redacts by default, explicit opt-in only
   aiModel?: string;                    // optional, e.g., "gpt-oss:20b"
   aiEnabled: boolean;                  // default: true
   aiCheckinIntervalMinutes: number;    // default: 60 (0 = disabled)
-  
+
   // Metadata
   version: number;                     // schema version for migration
   updatedAt: string;                   // ISO-8601
@@ -140,8 +140,9 @@ export interface AlarmSchedule {
   enabled: boolean;
   time: string;                        // "HH:mm" 24h in user's timezone
   nextFireTimestamp?: number;          // epoch ms (calculated); null when idle/disarmed
-  soundEnabled: boolean;
-  volume: number;
+    lastFiredAt?: number;                 // epoch ms of last fired episode; duplicate guard
+    soundEnabled: boolean;
+    volume: number;
   snoozeUntil?: number;                // epoch ms; set on "Snooze 5m"; cleared on dismiss/new fire
 }
 
@@ -151,6 +152,7 @@ export interface AlarmSchedule {
 export type PomodoroPhase = 'focus' | 'shortBreak' | 'longBreak' | 'idle';
 
 export interface PomodoroState {
+  id: 'current';                       // IndexedDB keyPath 'id'; single running-timer record
   phase: PomodoroPhase;
   remainingMs: number;                 // milliseconds left in current phase (derived from endsAt while running)
   totalMs: number;                     // total duration of current phase
