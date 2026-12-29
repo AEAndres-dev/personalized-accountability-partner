@@ -7,8 +7,10 @@ export function App() {
     <div className="app-shell">
       <header className="app-header">
         <h1>Personalized Accountability Partner</h1>
-        <p className="app-status">Foundation scaffold ready — widgets arrive with T-03…T-08.</p>
       </header>
+      <main>
+        <p className="app-status">Foundation scaffold ready — widgets arrive with T-03…T-08.</p>
+      </main>
     </div>
   );
 }
