@@ -105,6 +105,48 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* T-03 Live Clock card (F-01 / US-01; 04 §3/§4 tokens). */
+.clock-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  padding: 24px;
+}
+
+.clock-time {
+  display: block;
+  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-variant-numeric: tabular-nums;
+  font-size: 3rem; /* display scale (04 §4) */
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin: 0 0 8px;
+  color: var(--text-primary);
+}
+
+.clock-date,
+.clock-zone {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  margin: 0;
+}
+
+.clock-date {
+  margin-bottom: 4px;
+}
+
+.clock-fallback-badge {
+  display: inline-block;
+  color: var(--status-warning);
+  border: 1px solid var(--status-warning);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  margin: 12px 0 0;
+}
+
 /* Focus visibility baseline (04 §7). */
 :focus-visible {
   outline: none;
