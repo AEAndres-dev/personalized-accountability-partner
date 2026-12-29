@@ -56,7 +56,7 @@ stateDiagram-v2
     Idle --> ClockRunning: Time-In Triggered
     ClockRunning --> TimeOutArmed: Time-Out Scheduled
     Idle --> PomodoroFocus: User Starts Focus
-    PomodoroFocus --> PomodoroShortBreak: Focus Complete
+    PomodoroFocus --> PomodoroShortBreak: Focus Complete (cycles < 4)
     PomodoroShortBreak --> PomodoroFocus: Short Break Done (cycles < 4)
     PomodoroFocus --> PomodoroLongBreak: 4th Focus Cycle Complete (cycles = 4)
     PomodoroLongBreak --> PomodoroFocus: Long Break Done

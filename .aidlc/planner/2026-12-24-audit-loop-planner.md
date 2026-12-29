@@ -30,8 +30,7 @@ Poll Discord REST on a fixed interval. No gateway connection, no privileged
 4. Also scan recent channel messages for a mention of `1581927471560007702` to catch
    a manual nudge when no new post exists.
 
-Target selection: most recent `READY-FOR-AUDIT` thread by creation time. One thread at a time,
-so the poller output stays a single stable line.
+Target selection: bind the watcher to the selected `READY-FOR-AUDIT` thread (e.g., T-01 audit) and track any newer threads separately, so an approval or expiry on the original thread is never missed.
 
 ## State machine
 

@@ -336,7 +336,7 @@ Therefore F-02 is a **best-effort reminder while the app is running**, not a saf
 
 ### 4.4 Migration / Corruption Rule
 
-- **On load**: Validate every store (including `pomodoro`) with Zod 4.6.7; on parse failure → non-blocking toast, reset that store to `createDefaultSettings()`/empty, and back up the raw JSON to `localStorage['pap:corrupt-backup:<store>:<timestamp>']`.
+- **On load**: Validate every store (including `pomodoro`) with Zod 4.6.7; on parse failure → non-blocking toast, reset that store to `createDefaultSettings()`/empty, and back up the raw JSON to `localStorage['pap:corrupt-backup:<store>:<timestamp>']` — **except** `aiApiKey` is never written to corrupt-reset backups (see **AI key egress** below; if malformed `settings` JSON cannot be safely parsed/redacted, skip writing the backup for `settings`).
 - **Schema version**: `settings.version` increments on breaking changes; v1→v2 migrates alarm fields into `alarms` (§4.3). Migration functions live in `src/storage/migrations.ts`.
 - **Quota handling**: Wrap all `idb` writes in `try/catch` for `QuotaExceededError` → fallback to localStorage for critical settings only; surface a non-blocking banner for data-loss risk.
 - **AI key egress**: `aiApiKey` is never written to automatic backups or corrupt-reset backups; JSON export redacts it by default and includes it only with an explicit opt-in (US-09). Import re-prompts for a redacted key rather than silently restoring it.

@@ -34,7 +34,7 @@ target_repo_path: "AGENTS.md"
 
 ## 2. Repository Directory Map
 
-> **Current on-disk state (2026-12-24): docs-only.** Commit `7a84af5` deleted all scaffold/code/CI/PWA/script files (`public/`, `src/`, `tests/`, `scripts/`, `.github/`, `vite.config.ts`, `tsconfig.json`, `package.json`, `index.html` are all absent; backup tag `archive/hermes-premature-scaffold`). The tree below is the **target** layout for T-01, not the current state — T-01 is Not Started / Executor-Owned and creates it from scratch.
+> **Historical note (2026-12-24):** Commit `7a84af5` briefly reset the repo to docs-only (backup tag `archive/hermes-premature-scaffold`). The T-01 foundation scaffold (`package.json`, `src/`, `tests/`, `public/`, configs) has since landed on `feat/t01-foundation-scaffold`; treat the tree below as the target layout and validate existing files before creating new ones.
 
 ```text
 .

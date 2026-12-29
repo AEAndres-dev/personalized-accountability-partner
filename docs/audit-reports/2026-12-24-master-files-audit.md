@@ -142,7 +142,7 @@ However, cross-checking the specs against each other and against the actual repo
 
 ## Post-Audit Revision Note — 2026-12-24 (QA/CI)
 
-> This note supersedes the stale “Live Verification” table and scorecard rows above for the current disk. The verdict remains **CONDITIONAL PASS** and the AGY lock remains pending.
+> **Historical evidence (2026-12-24):** This note supersedes the stale “Live Verification” table and scorecard rows above (which reflect dated pre-reset checks) for the 2026-12-24 audit. The verdict at that time was **CONDITIONAL PASS**; `scripts/` and `.github/workflows/ci.yml` were subsequently restored for PR #1.
 
 - `06` v1.6 status/§4 corrected with an explicit version list (01 v1.3, 02 v1.5, 03 v1.4, 04 v1.3, AGENTS v1.5, 06 v1.6), `src/types` v1.5, and “workflow push only.” The PM’s `ready-for-audit` ripple (L7, L17, L153, L159, §4 heading/items, Hub status column) is still pending.
 - `research-brief` v1.2 is signed: specialist conditional sign-off recorded 2026-12-23 (research verified, C-03 closed; AGY lock pending). No waiver.

@@ -347,4 +347,4 @@ const OFFLINE_NOTES = [
 
 ---
 
-> **All sources cited inline.** Authored by @project-manager-scope-guardrail via direct web_search/web_extract; @ground-truth-mcp-research-specialist sign-off RECORDED 2026-12-23 — conditional, research scope only, C-03 closed. 02-trd v1.5 is `ready-for-audit`; the AGY lock is still required.
+> **All sources cited inline.** Authored by @project-manager-scope-guardrail via direct web_search/web_extract; @ground-truth-mcp-research-specialist sign-off RECORDED 2026-12-23 — conditional, research scope only, C-03 closed. `02-trd.md` v1.6 is **Locked (AGY approved 2026-12-24)**.

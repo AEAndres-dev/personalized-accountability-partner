@@ -57,7 +57,7 @@ target_repo_path: "docs/master-files/06-implementation-plan.md"
 - **Scope:** F-06 (Top-3), F-07 (streaks), F-09 (JSON import/export); US-06, US-07, US-09; plus settings/tasks/streaks/weatherCache/aiHistory/alarms/**pomodoro**.
 - **Files touched:** `src/storage/db.ts` (`openDB` with **seven** stores; alarms keyPath `'id'`, single record per kind), `src/storage/validate.ts` (**Zod 4.6.7 only** — no typebox), `src/storage/exportImport.ts` (exports all seven entities incl. pomodoro), `src/hooks/useLocalStorage.ts` (settings mirror, alarm-free).
 - **Acceptance criteria:**
-  1. Validate **every** store incl. `pomodoro` with Zod 4.6.7; corrupt → non-blocking toast + reset that store + backup raw JSON to `localStorage['pap:corrupt-backup:<store>:<ts>']`.
+  1. Validate **every** store incl. `pomodoro` with Zod 4.6.7; corrupt → non-blocking toast + reset that store + backup raw JSON to `localStorage['pap:corrupt-backup:<store>:<ts>']` (never write `aiApiKey`; skip `settings` backup if malformed JSON cannot be redacted).
   2. `QuotaExceededError` caught → localStorage fallback for critical settings only + non-blocking data-loss banner.
   3. Export/import round-trips all seven entities with 100% fidelity (US-09); import validates then merge/replace.
   4. `alarms` single record per kind; alarm canonical, settings alarm-free; v1→v2 migration upserts the two records and drops old settings alarm fields.
@@ -163,9 +163,9 @@ target_repo_path: "docs/master-files/06-implementation-plan.md"
 
 ---
 
-## 4. Readiness Gate (post-ready-for-audit)
+## 4. Readiness Gate (AGY-Locked Specs; Code-Side Checks)
 
-All six master files are **ready-for-audit** (01 v1.4, 02 v1.6, 03 v1.5, 04 v1.4, AGENTS v1.6, 06 v1.7, per Hub). This gate records the *code-side* sign-off that is **not** implied by a ready-for-audit spec:
+All five numbered master files (`01` v1.4, `02` v1.6, `03` v1.5, `04` v1.4, `06` v1.7) plus `research-brief.md` (v1.3) and root harness `AGENTS.md` (v1.6) are **Locked (AGY approved 2026-12-24)**. This gate records the *code-side* sign-off that is **not** implied by a locked spec:
 
 1. `06-implementation-plan.md` ready-for-audit v1.7 — spec-complete, docs-only state reconciled; QA/CI sign-off on the *code* gate is tracked here, not claimed by the file status.
 2. `02-trd.md` v1.6 ready-for-audit; `01` v1.4 / `03` v1.5 / `04` v1.4 ready-for-audit (PD lane); `AGENTS.md` v1.6 ready-for-audit/synced.
@@ -176,9 +176,9 @@ All six master files are **ready-for-audit** (01 v1.4, 02 v1.6, 03 v1.5, 04 v1.4
 
 ---
 
-## Post-Audit Revision Note — 2026-12-24 (Planner, docs-only reset)
+## Historical Revision Note — 2026-12-24 (Planner, pre-T-01 docs-only reset; superseded by T-01 scaffold)
 
-> This note supersedes §1 and the T-01/T-10 status lines above for the current disk. Verdict: **Locked (AGY approved 2026-12-24)** — ready for KiroCrew T-01 handoff.
+> This note records the historical 2026-12-24 docs-only reset prior to T-01. The T-01 foundation scaffold (`package.json`, `src/`, `tests/`, `public/`, configs) has since landed on `feat/t01-foundation-scaffold`. Verdict: **Locked (AGY approved 2026-12-24)**.
 
 - **Repo state is docs-only.** Commit `7a84af5` deleted all 24 scaffold/code/CI/PWA/script files (backup tag `archive/hermes-premature-scaffold`). `package.json`, `vite.config.ts`, `tsconfig.json`, `index.html`, `src/`, `scripts/`, `.github/workflows/`, and `public/` **do not exist**. Any sentence claiming otherwise is stale.
 - **T-01 = Not Started / Executor-Owned (KiroCrew).** The pre-reset `src/types/index.ts` (verbatim 02 §4.2 v1.5, `tsc --noEmit` clean) was deleted and must be **re-created**, not treated as a landed artifact. T-02 must not start before T-01 AC 1–4 pass.
